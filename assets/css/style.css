@@ -8,41 +8,66 @@
 body{
     background-color:#050505;
     color: white;
-    font-family: 'Orbitron',sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     overflow-x: hidden;
 }
 html{
     scroll-behavior: smooth;
 }
+/* =========================================
+   FUNDO
+   Páginas internas: aquarela escura.
+   Home (.background-hero): samurai à direita.
+   Overlay leve: as imagens já são escuras; o contraste do texto
+   vem do gradiente no lado do texto e do fundo próprio dos cards.
+========================================= */
 .background{
     position: fixed;
+    inset: 0;
     width: 100%;
     height: 100vh;
     background:
-    linear-gradient(
-        rgba(0,0,0,0.9),
-        rgba(0,0,0,0.2)
-    ),
-    url('../images/samurai.png');
-    background-size: cover;
-    background-position: center;
-    z-index:-1;
+        linear-gradient(180deg, rgba(10,10,12,0) 0%, rgba(10,10,12,0.35) 100%),
+        url('../images/bg-interno.webp') center / cover no-repeat;
+    z-index: -1;
 }
+
+/* home: escurece só o lado do texto; o samurai à direita fica nítido */
+.background.background-hero{
+    background:
+        linear-gradient(90deg,
+            rgba(10,10,12,0.80) 0%,
+            rgba(10,10,12,0.55) 35%,
+            rgba(10,10,12,0.10) 60%,
+            rgba(10,10,12,0) 100%),
+        url('../images/bg-hero.webp') 75% center / cover no-repeat;
+}
+
+/* no celular o samurai fica atrás do texto: véu um pouco mais forte */
+@media (max-width: 768px){
+    .background.background-hero{
+        background:
+            linear-gradient(180deg, rgba(10,10,12,0.55) 0%, rgba(10,10,12,0.70) 100%),
+            url('../images/bg-hero.webp') 70% center / cover no-repeat;
+    }
+}
+
 .sidebar{
     position: fixed;
     left: 0;
     top: 0;
     width: 130px;
     height: 100vh;
-    background-color: #090909 ;
+    background-color: #090909;
     border-right: 1px solid #ff0000;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
+    padding: 25px 0;
+    z-index: 1000;
 }
-.logo h1{
+.logo .logo-mark{
     color: #ff0000;
     font-size: 40px;
    text-shadow:
@@ -79,48 +104,100 @@ html{
         text-shadow: none;
     }
 }
+.sidebar nav{
+    width: 100%;
+}
 .sidebar nav ul{
     list-style: none;
+    width: 100%;
 }
 .sidebar nav ul li{
-    margin: 30px 0;
-
+    margin: 4px 0;
 }
 .sidebar nav ul li a{
+    position: relative;
+    width: 100%;
+    padding: 12px 0;
     text-decoration: none;
     color: #aaa;
+    font-size: 12px;
+    letter-spacing: .5px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    transition: 0.3s;
+    justify-content: center;
+    gap: 8px;
+    transition: color .3s, background-color .3s, text-shadow .3s;
 }
 
-.sidebar nav ul li a:hover{
+/* barra vermelha à esquerda do item ativo / em hover */
+.sidebar nav ul li a::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    width: 3px;
+    height: 70%;
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    transform: scaleY(0);
+    transition: transform .3s;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a:focus-visible{
     color: #ff0000;
-    transform: scale(1.1);
+    background-color: rgba(255,0,0,0.05);
     text-shadow: 0 0 10px #ff0000;
 }
+
+.sidebar nav ul li a.active{
+    color: #ff0000;
+    background-color: rgba(255,0,0,0.08);
+    text-shadow: 0 0 10px #ff000080;
+}
+
+.sidebar nav ul li a:hover::before,
+.sidebar nav ul li a:focus-visible::before,
+.sidebar nav ul li a.active::before{
+    transform: scaleY(1);
+}
+
 .sidebar i{
-    font-size: 25px;
+    font-size: 22px;
+    width: 26px;
+    text-align: center;
 }
 .social{
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    padding: 100px;
+    align-items: center;
+    gap: 22px;
+    padding: 0;
 }
 .social a{
     color: #aaa;
     font-size: 22px;
-    transition: 0.3s;
+    transition: color .3s, transform .3s;
 }
 .social a:hover{
     color: #ff0000;
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
+
+/* telas baixas (notebooks): compacta o menu para caber sem cortar */
+@media (max-height: 760px) and (min-width: 769px){
+    .sidebar{ padding: 15px 0; }
+    .logo .logo-mark{ font-size: 32px; }
+    .sidebar nav ul li{ margin: 0; }
+    .sidebar nav ul li a{ padding: 8px 0; gap: 5px; font-size: 11px; }
+    .sidebar i{ font-size: 19px; }
+    .social{ gap: 16px; }
+    .social a{ font-size: 19px; }
+}
+
 .content{
-    margin-left: 100px;
+    margin-left: 130px;
     padding: 50px;
 }
 .hero {
@@ -221,7 +298,7 @@ html{
    BOTÃO
 ========================================= */
 
-.hero button {
+.hero-btn {
 
     background: transparent;
 
@@ -242,7 +319,7 @@ html{
     transition: 0.4s;
 }
 
-.hero button:hover {
+.hero-btn:hover {
 
     background-color: #ff0000;
 
@@ -349,7 +426,7 @@ html{
         font-size: 14px;
     }
 
-    .hero button{
+    .hero-btn{
 
         width: 100%;
     }
@@ -490,6 +567,8 @@ html{
     width: 100%;
 
     max-width: 380px;
+
+    height: auto;
 
     border: 2px solid #ff0000;
 
@@ -654,7 +733,7 @@ html{
        LOGO
     ===================================== */
 
-    .logo h1 {
+    .logo .logo-mark {
 
         font-size: 30px;
 
@@ -897,7 +976,7 @@ html{
        BOTÃO HERO
     ===================================== */
 
-    .hero button {
+    .hero-btn {
 
         padding: 13px 25px;
 
@@ -1092,7 +1171,7 @@ html{
     }
 
 
-    .logo h1 {
+    .logo .logo-mark {
 
         font-size: 25px;
     }
@@ -1186,7 +1265,7 @@ html{
     }
 
 
-    .hero button {
+    .hero-btn {
 
         width: 100%;
 
@@ -1289,7 +1368,7 @@ html{
     }
 
 
-    .logo h1 {
+    .logo .logo-mark {
 
         font-size: 23px;
     }
@@ -1397,4 +1476,733 @@ html{
 
         max-width: 220px;
     }
+}
+
+/* =========================================
+   TITULO: CARGO ABAIXO DO NOME
+========================================= */
+
+.hero-txt h1 .hero-role {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.32em;
+    line-height: 1.3;
+    letter-spacing: 3px;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff000040;
+}
+
+.hero-txt h1 .hero-role .nowrap {
+    white-space: nowrap;
+    color: inherit;
+    text-shadow: inherit;
+}
+
+/* Texto lido por leitores de tela e buscadores, mas invisivel na tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================
+   TIPOGRAFIA
+   Inter (corpo) para tudo: textos, botões, tags, sidebar, cards.
+   Orbitron (temática) só no logo, no nome do hero, nos títulos
+   de seção (h1/h2) e no rótulo "DEV SAMURAI".
+========================================= */
+
+.logo .logo-mark,
+.content h1,
+.content h2,
+.small-txt{
+    font-family: 'Orbitron', 'Inter', sans-serif;
+}
+
+/* subtítulo do hero é frase longa: fica em Inter */
+.hero .hero-txt h2{
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* títulos de cards em Inter, com peso para manter a hierarquia */
+.content h3{
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+button, input, textarea, select{
+    font-family: inherit;
+}
+
+
+/* =========================================
+   BOTÕES HERO (links com visual de botão)
+========================================= */
+
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero-btn-secondary{
+    color: #d9d9d9;
+    border-color: #555;
+}
+
+.hero-btn-secondary:hover{
+    background-color: #d9d9d9;
+    border-color: #d9d9d9;
+    box-shadow: 0 0 20px #ffffff30;
+}
+
+@media(max-width:768px){
+    .hero-actions{
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   SERVIÇOS
+========================================= */
+
+.services{
+    padding: 60px 40px 100px;
+}
+
+.services h2{
+    font-size: 50px;
+    color: #ff0000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #ff000050;
+}
+
+.services-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.service-card{
+    background: rgba(15,15,15,0.9);
+    border: 1px solid #222;
+    padding: 35px;
+    transition: 0.5s;
+    backdrop-filter: blur(5px);
+}
+
+.service-card:hover{
+    transform: translateY(-10px);
+    border-color: #ff0000;
+    box-shadow: 0 0 20px #ff000020, 0 0 40px #ff000010;
+}
+
+.service-card i{
+    font-size: 34px;
+    color: #ff0000;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff000050;
+}
+
+.service-card h3{
+    font-size: 22px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.service-card p{
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.services-cta{
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.services-cta p{
+    color: #ccc;
+    font-size: 18px;
+}
+
+@media(max-width:768px){
+    .services{
+        padding: 40px 20px 80px;
+    }
+    .services h2{
+        font-size: 35px;
+        text-align: center;
+    }
+    .service-card{
+        padding: 25px;
+    }
+    .services-cta{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width:480px){
+    .services h2{
+        font-size: 28px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — camada final
+   Fica no fim do arquivo para ter prioridade sobre as regras
+   antigas acima.
+   PC grande (>1800) · PC/notebook (993–1800) · notebook pequeno
+   e tablet deitado (769–992) · tablet em pé e celular (≤768)
+========================================================= */
+
+/* imagens e mídias nunca estouram a largura */
+img, svg, video{
+    max-width: 100%;
+}
+
+/* ---------- PC grande: limita a largura das linhas ---------- */
+@media (min-width: 1800px){
+    .content > section{
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ---------- notebook pequeno / tablet deitado ---------- */
+@media (max-width: 1100px) and (min-width: 769px){
+    .sidebar{ width: 110px; }
+    .sidebar nav ul li a{ font-size: 11px; }
+    .content{ margin-left: 110px; padding: 30px; }
+    .hero-txt h1{ font-size: 64px; }
+    .about-text h2{ font-size: 46px; }
+    .services h2{ font-size: 40px; }
+}
+
+/* ---------- tablet em pé e celular: barra de navegação inferior ---------- */
+@media (max-width: 768px){
+
+    .sidebar{
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        padding: 0 0 env(safe-area-inset-bottom);
+        flex-direction: row;
+        justify-content: center;
+        border-right: none;
+        border-top: 1px solid #ff0000;
+        background-color: rgba(9,9,9,0.97);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.6);
+    }
+
+    /* logo e redes saem da barra (as redes estão na página de contato) */
+    .sidebar .logo,
+    .sidebar .social{
+        display: none;
+    }
+
+    .sidebar nav{
+        width: 100%;
+        max-width: 560px;
+    }
+
+    .sidebar nav ul{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .sidebar nav ul li{
+        flex: 1;
+        margin: 0;
+    }
+
+    .sidebar nav ul li a{
+        padding: 14px 0 12px;
+        gap: 0;
+        font-size: 0;      /* só ícones; o texto continua para leitores de tela */
+        min-height: 56px;
+    }
+
+    .sidebar nav ul li a i,
+    .sidebar i{
+        font-size: 20px;
+        width: auto;
+    }
+
+    /* indicador do item ativo passa para o topo */
+    .sidebar nav ul li a::before{
+        left: 25%;
+        top: 0;
+        width: 50%;
+        height: 3px;
+        transform: scaleX(0);
+    }
+
+    .sidebar nav ul li a:hover::before,
+    .sidebar nav ul li a:focus-visible::before,
+    .sidebar nav ul li a.active::before{
+        transform: scaleX(1);
+    }
+
+    .content{
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 calc(72px + env(safe-area-inset-bottom));
+        overflow-x: hidden;
+    }
+
+    .hero{
+        min-height: calc(100vh - 60px);
+        min-height: calc(100svh - 60px);
+    }
+
+    .about-content{
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .about-tags{
+        justify-content: center;
+    }
+
+    .about-text h2{
+        font-size: 36px;
+    }
+
+    .services-grid{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 600px){
+
+    .services-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-actions .hero-btn{
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .about-text h2{
+        font-size: 30px;
+    }
+}
+
+/* ---------- celular pequeno ---------- */
+@media (max-width: 360px){
+    .sidebar nav ul li a i,
+    .sidebar i{
+        font-size: 18px;
+    }
+    .hero-txt h1{
+        font-size: 36px;
+    }
+}
+
+/* ---------- celular deitado (pouca altura) ---------- */
+@media (max-height: 500px) and (max-width: 992px) and (orientation: landscape){
+    .sidebar nav ul li a{
+        padding: 8px 0;
+        min-height: 44px;
+    }
+    .hero{
+        min-height: auto;
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+}
+
+
+/* =========================================================
+   CONTRASTE (WCAG AA) — camada final
+   #ff0000 continua em ícones, bordas, brilhos e títulos grandes
+   (texto grande exige 3:1). Texto vermelho pequeno usa
+   --accent-text (#ff4d4d ≈ 5,9:1 sobre #0f0f0f).
+   O prefixo "body" dá prioridade sobre os CSS das páginas.
+========================================================= */
+
+:root{
+    --accent: #ff0000;
+    --accent-text: #ff4d4d;     /* 5,9:1 */
+    --accent-text-strong: #ff6b6b;
+    --text-muted: #b3b3b3;      /* 9,1:1 */
+    --placeholder: #8c8c8c;     /* 5,7:1 */
+    --border-strong: #8a8a8a;   /* 5,5:1 (bordas exigem 3:1) */
+}
+
+body .small-txt,
+body .about-small,
+body .hero-txt h1 .hero-role,
+body .hero-btn,
+body .about-tags span,
+body .techs span,
+body .project-links a,
+body .experiencia-periodo,
+body .experiencia-techs span,
+body .certificacoes-tag,
+body .certificacao-tipo,
+body .certificacao-link,
+body .contact-card a,
+body .contact-form button,
+body .sidebar nav ul li a:hover,
+body .sidebar nav ul li a:focus-visible,
+body .sidebar nav ul li a.active,
+body .sidebar nav ul li a.active i{
+    color: var(--accent-text);
+}
+
+/* estados de hover com fundo vermelho mantêm texto escuro (5,1:1) */
+body .hero-btn:hover,
+body .techs span:hover,
+body .project-links a:hover,
+body .certificacao-link:hover,
+body .contact-form button:hover{
+    color: #050505;
+}
+
+body .hero .hero-txt h2{
+    color: var(--text-muted);
+}
+
+body .hero-btn-secondary{
+    color: #e6e6e6;
+    border-color: var(--border-strong);
+}
+
+body .hero-btn-secondary:hover{
+    color: #050505;
+}
+
+body .contact-form input::placeholder,
+body .contact-form textarea::placeholder{
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+/* link do modal: maior, sublinhado e mais claro */
+body .cert-lightbox-footer a{
+    color: var(--accent-text-strong);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+body .cert-lightbox-footer a:hover,
+body .cert-lightbox-footer a:focus-visible{
+    color: #fff;
+}
+
+/* foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible{
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   PROJETOS EM DESTAQUE (home)
+========================================= */
+
+.featured{
+    padding: 40px 40px 80px;
+}
+
+.featured-header{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.featured-header h2{
+    font-size: 40px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px #ff000050;
+}
+
+.featured-all{
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.featured-all:hover{
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.featured-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.featured-card{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(15,15,15,0.92);
+    border: 1px solid #262626;
+    padding: 28px;
+    transition: border-color .4s, transform .4s, box-shadow .4s;
+}
+
+.featured-card:hover{
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px #ff000020;
+}
+
+.featured-card h3{
+    font-size: 21px;
+    color: #fff;
+}
+
+.featured-card p{
+    color: #bdbdbd;
+    line-height: 1.6;
+    font-size: 15px;
+    flex: 1;
+}
+
+.featured-status{
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #050505;
+    background: var(--accent-text);
+    padding: 4px 10px;
+}
+
+.featured-status-done{
+    background: #d9d9d9;
+}
+
+.featured-stack{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.featured-stack li{
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-text);
+    border: 1px solid #ff000080;
+    padding: 5px 10px;
+}
+
+.featured-link{
+    align-self: flex-start;
+    color: #e6e6e6;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+}
+
+.featured-link:hover{
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+}
+
+.about-text p + p{
+    margin-top: 16px;
+}
+
+@media (max-width: 768px){
+    .featured{ padding: 30px 20px 60px; }
+    .featured-header{ justify-content: center; text-align: center; }
+    .featured-header h2{ font-size: 30px; }
+}
+
+/* logo virou link (não é mais <h1>): mantém o visual anterior */
+.logo .logo-mark{
+    display: block;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   RODAPÉ + COPIAR E-MAIL
+========================================= */
+
+.site-footer{
+    margin: 40px 40px 0;
+    padding: 40px 0 30px;
+    border-top: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.footer-contato{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-titulo{
+    color: #e6e6e6;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.copiar-email{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background-color .3s, color .3s, border-color .3s;
+    min-width: 175px;
+    justify-content: center;
+}
+
+.copiar-email:hover{
+    background: var(--accent);
+    color: #050505;
+}
+
+.copiar-email.copiado{
+    border-color: #3ddc84;
+    color: #3ddc84;
+    background: transparent;
+}
+
+.footer-redes{
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+.footer-redes a{
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #c4c4c4;
+    font-size: 20px;
+    border: 1px solid #333;
+    transition: color .3s, border-color .3s, transform .3s;
+}
+
+.footer-redes a:hover,
+.footer-redes a:focus-visible{
+    color: var(--accent-text);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.footer-copy{
+    color: #9e9e9e;
+    font-size: 13px;
+}
+
+@media (max-width: 768px){
+    .site-footer{ margin: 30px 20px 0; }
+    .footer-contato{ flex-direction: column; gap: 16px; }
+}
+
+
+/* =========================================
+   LINKS RÁPIDOS DO HERO
+========================================= */
+
+.hero-links{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.hero-links a{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #c4c4c4;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .3s;
+}
+
+.hero-links a i{
+    font-size: 18px;
+}
+
+.hero-links a:hover,
+.hero-links a:focus-visible{
+    color: var(--accent-text);
+}
+
+@media (max-width: 768px){
+    .hero-links{ justify-content: center; }
 }

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>Portfólio profissional desenvolvido para apresentar minha trajetória, habilidades, experiências, certificações e projetos como Desenvolvedor Full Stack.</strong>
+  <strong>Portfólio profissional desenvolvido para apresentar minha trajetória, habilidades, experiências, certificações e projetos como Desenvolvedor Back-End (Python e Node.js), com conhecimentos avançados de Front-end.</strong>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@
 
 # 🎨 Conceito
 
-O projeto foi desenvolvido com o objetivo de unir tecnologia, identidade visual e desenvolvimento Full Stack em uma única aplicação.
+O projeto foi desenvolvido com o objetivo de unir tecnologia, identidade visual e desenvolvimento Back-End em uma única aplicação, com uma interface construída do zero no Front-end.
 
 ### ⚔️ Inspirações
 
@@ -130,7 +130,7 @@ O projeto foi desenvolvido com o objetivo de unir tecnologia, identidade visual 
 
 O **Dev Samurai** é um portfólio desenvolvido para representar minha evolução como desenvolvedor e apresentar, de forma prática, meus conhecimentos técnicos.
 
-Além de funcionar como uma página profissional, o projeto também foi utilizado como laboratório para aplicar conceitos de desenvolvimento Full Stack, incluindo:
+Além de funcionar como uma página profissional, o projeto também foi utilizado como laboratório para aplicar conceitos de desenvolvimento Back-End e Front-end, incluindo:
 
 * Desenvolvimento Front-end
 * Desenvolvimento Back-end
@@ -155,7 +155,7 @@ Entre os conhecimentos apresentados estão:
 * 🐍 Python
 * 🌐 Desenvolvimento Web
 * ⚡ JavaScript
-* 🚀 Desenvolvimento Full Stack
+* 🔌 APIs com Flask e Node.js
 * 🗄️ Banco de Dados
 * 📚 Outros cursos e capacitações relacionados à tecnologia
 
@@ -165,32 +165,21 @@ Entre os conhecimentos apresentados estão:
 
 ## 👨‍🏫 Infinity School
 
-Atuação como **Estagiário Professor de Programação**, trabalhando com:
+**Estagiário Professor de Programação e Game Design** — outubro de 2025 a agosto de 2026
 
-* JavaScript
-* Python
-* HTML
-* CSS
-* Node.js
-* Desenvolvimento de projetos
-* Game Design
-* Orientação de alunos
+* Aulas de JavaScript, Python, HTML/CSS e Node.js
+* Orientação de alunos no desenvolvimento de projetos de APIs
+* Produção de materiais didáticos
 
 ---
 
 ## 💻 CNX — Marketing & Automação Inteligente
 
-Atuação como **Cofundador e Desenvolvedor Full Stack**, trabalhando com:
+**Cofundador e Desenvolvedor** — outubro de 2025 até o momento
 
-* Desenvolvimento de aplicações web
-* Desenvolvimento de APIs REST
-* Python
-* FastAPI
-* Node.js
-* Banco de Dados
-* Automações
-* Integração de APIs
-* Desenvolvimento de soluções para empresas
+* Desenvolvimento de aplicações web, APIs REST e automações para empresas com Node.js, Python e MySQL
+* Criação de sites e landing pages
+* Definição da arquitetura dos projetos
 
 ---
 
@@ -478,7 +467,7 @@ O **Dev Samurai** representa a combinação entre:
 
 **Pablo Martins**
 
-Desenvolvedor Full Stack com experiência em desenvolvimento de aplicações web, APIs REST, automações e bancos de dados.
+Desenvolvedor Back-End Júnior (Python e Node.js) com experiência em APIs REST, automações e bancos de dados, e conhecimentos avançados de Front-end.
 
 ### Tecnologias principais
 

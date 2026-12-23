@@ -14,7 +14,7 @@
     display: grid;
     grid-template-columns: 
     repeat(auto-fit,minmax(310px,1fr)) ;
-    gap: 150px;
+    gap: 40px;
 }
 .card{
     position:relative;
@@ -52,7 +52,7 @@
 }
 .card p{
     color: #aaa;
-    line-height: 17px;
+    line-height: 1.6;
     font-size: 15px;
 
 }
@@ -349,4 +349,66 @@
     opacity: 1;
 
     transform: translateY(0);
+}
+
+/* =========================================
+   GITHUB
+========================================= */
+
+.github-stats{
+    padding: 0 40px 80px;
+}
+
+.github-stats h2{
+    font-size: 32px;
+    color: #ff0000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #ff000050;
+}
+
+.github-chart{
+    display: block;
+    background: rgba(15,15,15,0.9);
+    border: 1px solid #222;
+    padding: 25px;
+    overflow-x: auto;
+    transition: 0.5s;
+}
+
+.github-chart:hover{
+    border-color: #ff0000;
+    box-shadow: 0 0 20px #ff000020;
+}
+
+.github-chart img{
+    display: block;
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+@media(max-width: 768px){
+    .github-stats{
+        padding: 0 20px 60px;
+    }
+    .github-stats h2{
+        font-size: 24px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE — camada final
+========================================= */
+
+@media (max-width: 768px){
+    .cards{ grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 600px){
+    .cards{ grid-template-columns: 1fr; }
 }

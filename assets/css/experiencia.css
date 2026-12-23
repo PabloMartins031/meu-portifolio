@@ -306,3 +306,132 @@
         font-size: 14px;
     }
 }
+
+
+/* =========================================
+   LISTA DE ATIVIDADES
+========================================= */
+
+.experiencia-lista {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0 0 15px;
+}
+
+.experiencia-lista li {
+
+    position: relative;
+
+    padding-left: 20px;
+
+    margin-bottom: 10px;
+
+    color: #aaa;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+}
+
+.experiencia-lista li::before {
+
+    content: "▸";
+
+    position: absolute;
+
+    left: 0;
+
+    color: #ff0000;
+}
+
+@media (max-width: 480px) {
+
+    .experiencia-lista li {
+
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   LINHA DO TEMPO
+   Linha vertical à esquerda + marcador em cada item.
+   Mais recente primeiro.
+========================================= */
+
+.experiencias-container.timeline{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 920px;
+    position: relative;
+    padding: 0 0 0 42px;
+    margin: 0;
+}
+
+/* a linha */
+.experiencias-container.timeline::before{
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, #ff0000, #ff000030);
+}
+
+.timeline > .experiencia-card{
+    overflow: visible;
+}
+
+/* o marcador */
+.timeline > .experiencia-card::before{
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 38px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0a0a0c;
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 10px #ff000080;
+    transition: background-color .3s;
+}
+
+.timeline > .experiencia-card:hover::before{
+    background: #ff0000;
+}
+
+/* sem pulo no hover: numa linha do tempo o deslocamento desalinha o marcador */
+.timeline > .experiencia-card:hover{
+    transform: none;
+}
+
+.timeline .experiencia-card i{
+    font-size: 30px;
+    margin-bottom: 16px;
+}
+
+.experiencia-techs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 600px){
+    .experiencias-container.timeline{
+        padding-left: 30px;
+    }
+    .experiencias-container.timeline::before{
+        left: 6px;
+    }
+    .timeline > .experiencia-card::before{
+        left: -31px;
+        top: 30px;
+    }
+}

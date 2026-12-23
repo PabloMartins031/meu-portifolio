@@ -7,7 +7,20 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Experiência | Dev Samurai</title>
+    <title>Experiência | Pablo Martins — Desenvolvedor Back-End</title>
+    <meta name="description" content="Trajetória profissional de Pablo Martins como desenvolvedor back-end e professor de programação." />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Experiência | Pablo Martins — Desenvolvedor Back-End" />
+    <meta property="og:description" content="Trajetória profissional de Pablo Martins como desenvolvedor back-end e professor de programação." />
+    <link rel="canonical" href="https://pablomartins031.github.io/meu-portifolio/experiencia.html" />
+    <meta property="og:url" content="https://pablomartins031.github.io/meu-portifolio/experiencia.html" />
+    <meta property="og:image" content="https://pablomartins031.github.io/meu-portifolio/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
 
     <!-- CSS GLOBAL -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -16,7 +29,9 @@
     <link rel="stylesheet" href="assets/css/experiencia.css">
 
     <!-- FONTE -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- ÍCONES -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -27,7 +42,7 @@
 
     <!-- FUNDO -->
 
-    <div class="background"></div>
+    <div class="background" aria-hidden="true"></div>
 
 
     <!-- SIDEBAR -->
@@ -36,127 +51,68 @@
 
         <div class="logo">
 
-            <h1>侍</h1>
+            <a href="index.html" class="logo-mark" aria-label="Dev Samurai — página inicial">侍</a>
 
         </div>
 
 
-        <nav>
-
-            <ul>
-
-                <li>
-
-                    <a href="index.html">
-
-                        <i class="fa-solid fa-house"></i>
-
-                        Home
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="index.html#sobre">
-
-                        <i class="fa-solid fa-user"></i>
-
-                        Sobre
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="habilidades.html">
-
-                        <i class="fa-solid fa-code"></i>
-
-                        Habilidades
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="certificacoes.html">
-
-                        <i class="fa-solid fa-certificate"></i>
-
-                        Certificações
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="experiencia.html" class="active">
-
-                        <i class="fa-solid fa-briefcase"></i>
-
-                        Experiência
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="projetos.html">
-
-                        <i class="fa-solid fa-folder"></i>
-
-                        Projetos
-
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="contato.html">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                        Contato
-
-                    </a>
-
-                </li>
-
-            </ul>
-
+        <nav aria-label="Navegação principal">
+          <ul>
+            <li>
+              <a href="index.html">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                Início
+              </a>
+            </li>
+            <li>
+              <a href="index.html#sobre">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                Sobre
+              </a>
+            </li>
+            <li>
+              <a href="projetos.html">
+                <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                Projetos
+              </a>
+            </li>
+            <li>
+              <a href="experiencia.html" class="active">
+                <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                Experiência
+              </a>
+            </li>
+            <li>
+              <a href="habilidades.html">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                Habilidades
+              </a>
+            </li>
+            <li>
+              <a href="certificacoes.html">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                Formação
+              </a>
+            </li>
+            <li>
+              <a href="contato.html">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                Contato
+              </a>
+            </li>
+          </ul>
         </nav>
 
 
         <!-- REDES -->
 
         <div class="social">
-
-            <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer">
-
-                <i class="fa-brands fa-github"></i>
-
-            </a>
-
-
-            <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer">
-
-                <i class="fa-brands fa-linkedin"></i>
-
-            </a>
-
+          <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          </a>
         </div>
 
     </aside>
@@ -174,78 +130,38 @@
 
             <h2>Minha Trajetória</h2>
 
-            <div class="experiencias-container">
+            <ol class="experiencias-container timeline">
 
                 <!-- EXPERIÊNCIA 1 -->
 
-                <div class="experiencia-card reveal">
+                <li class="experiencia-card reveal">
 
-                    <i class="fa-solid fa-chalkboard-user"></i>
-
-                    <div class="experiencia-periodo">
-                        SETEMBRO 2025 — AGOSTO 2026
-                    </div>
-
-                    <h3>
-                        Professor Estagiário de Programação
-                    </h3>
-
-                    <div class="experiencia-empresa">
-                        Infinity School
-                    </div>
-
-                    <p>
-                        Atuação como professor estagiário de programação,
-                        auxiliando alunos no aprendizado e desenvolvimento
-                        de projetos utilizando diferentes tecnologias.
-                    </p>
-
-                    <p>
-                        Experiência com Python, JavaScript, HTML, CSS e
-                        Node.js, além de acompanhamento de projetos e
-                        resolução de dúvidas.
-                    </p>
-
-                    <div class="experiencia-techs">
-
-                        <span>Python</span>
-                        <span>JavaScript</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>Node.js</span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- EXPERIÊNCIA 2 -->
-
-                <div class="experiencia-card reveal">
-
-                    <i class="fa-solid fa-code"></i>
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
 
                     <div class="experiencia-periodo">
                         OUTUBRO 2025 — ATUAL
                     </div>
 
                     <h3>
-                        Cofundador & Desenvolvedor Full Stack
+                        Cofundador e Desenvolvedor
                     </h3>
 
                     <div class="experiencia-empresa">
                         CNX — Marketing & Automação Inteligente
                     </div>
 
-                    <p>
-                        Atuação no desenvolvimento de aplicações web,
-                        sistemas e soluções de automação para negócios.
-                    </p>
-
-                    <p>
-                        Desenvolvimento de APIs, integrações, aplicações
-                        backend e sistemas utilizando tecnologias modernas.
-                    </p>
+                    <ul class="experiencia-lista">
+                        <li>
+                            Desenvolvimento de aplicações web, APIs REST e
+                            automações para empresas com Node.js, Python e MySQL.
+                        </li>
+                        <li>
+                            Criação de sites e landing pages para clientes.
+                        </li>
+                        <li>
+                            Definição da arquitetura dos projetos.
+                        </li>
+                    </ul>
 
                     <div class="experiencia-techs">
 
@@ -258,13 +174,116 @@
 
                     </div>
 
-                </div>
+                </li>
 
-            </div>
+
+                <!-- EXPERIÊNCIA 2 -->
+
+                <li class="experiencia-card reveal">
+
+                    <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+
+                    <div class="experiencia-periodo">
+                        OUTUBRO 2025 — AGOSTO 2026
+                    </div>
+
+                    <h3>
+                        Estagiário Professor de Programação e Game Design
+                    </h3>
+
+                    <div class="experiencia-empresa">
+                        Infinity School
+                    </div>
+
+                    <ul class="experiencia-lista">
+                        <li>
+                            Aulas de JavaScript, Python, HTML/CSS e Node.js.
+                        </li>
+                        <li>
+                            Orientação de alunos no desenvolvimento de projetos de APIs.
+                        </li>
+                        <li>
+                            Produção de materiais didáticos.
+                        </li>
+                    </ul>
+
+                    <div class="experiencia-techs">
+
+                        <span>Python</span>
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Node.js</span>
+
+                    </div>
+
+                </li>
+
+                <!-- ENTREGA: HACKATHON -->
+                <li class="experiencia-card reveal">
+
+                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+
+                    <div class="experiencia-periodo">
+                        AGOSTO 2025 — SETEMBRO 2025
+                    </div>
+
+                    <h3>
+                        Desenvolvedor Back-End (Hackathon)
+                    </h3>
+
+                    <div class="experiencia-empresa">
+                        Hackathon Infinity School
+                    </div>
+
+                    <ul class="experiencia-lista">
+                        <li>
+                            APIs REST desenvolvidas em equipe com Node.js, Express e MySQL.
+                        </li>
+                        <li>
+                            Integração entre front-end e back-end.
+                        </li>
+                        <li>
+                            MVP entregue no prazo.
+                        </li>
+                    </ul>
+
+                    <div class="experiencia-techs">
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>MySQL</span>
+                    </div>
+
+                </li>
+
+            </ol>
 
         </section>
 
-    </main>
+        <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+      <div class="footer-contato">
+        <p class="footer-titulo">Vamos conversar?</p>
+
+        <button type="button" class="copiar-email" data-email="DevPablomartins031@gmail.com">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span class="copiar-texto" aria-live="polite">Copiar e-mail</span>
+        </button>
+
+        <ul class="footer-redes">
+          <li><a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://wa.me/5531983697100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+          <li><a href="mailto:DevPablomartins031@gmail.com" aria-label="Enviar e-mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© <span class="footer-ano">2026</span> Pablo Martins · Dev Samurai 侍</p>
+
+    </footer>
+
+  </main>
 
 
 
@@ -275,6 +294,8 @@
     <script src="assets/js/menu.js"></script>
 
     <script src="assets/js/reveal.js"></script>
+
+    <script src="assets/js/copiar-email.js"></script>
 
     <script src="assets/js/main.js"></script>
 

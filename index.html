@@ -5,13 +5,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Dev Samurai | Portfólio</title>
+  <title>Pablo Martins — Desenvolvedor Back-End</title>
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Pablo Martins — Desenvolvedor Back-End" />
+  <meta property="og:description" content="Desenvolvedor Back-End (Python e Node.js) focado em APIs REST, automações e bancos de dados MySQL. Veja projetos, experiência e currículo de Pablo Martins." />
+  <link rel="canonical" href="https://pablomartins031.github.io/meu-portifolio/" />
+  <meta property="og:url" content="https://pablomartins031.github.io/meu-portifolio/" />
+  <meta property="og:image" content="https://pablomartins031.github.io/meu-portifolio/assets/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Person", "name": "Pablo Martins", "jobTitle": "Desenvolvedor Back-End", "url": "https://pablomartins031.github.io/meu-portifolio/", "image": "https://pablomartins031.github.io/meu-portifolio/assets/images/meu-perfil-git.webp", "address": {"@type": "PostalAddress", "addressLocality": "Ibirité", "addressRegion": "MG", "addressCountry": "BR"}, "knowsAbout": ["Python", "FastAPI", "Node.js", "Express", "MySQL", "APIs REST", "Automação"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Estácio"}, {"@type": "EducationalOrganization", "name": "Infinity School"}], "sameAs": ["https://github.com/PabloMartins031", "https://www.linkedin.com/in/pablodevfullstack/"]}
+  </script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Desenvolvedor Back-End (Python e Node.js) focado em APIs REST, automações e bancos de dados MySQL. Veja projetos, experiência e currículo de Pablo Martins." />
 
   <!-- CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <!-- Fonte futurista -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Ícones -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -19,60 +37,54 @@
 
 <body>
   <!-- FUNDO -->
-  <div class="background"></div>
+  <div class="background background-hero" aria-hidden="true"></div>
 
   <!-- BARRA LATERAL -->
   <aside class="sidebar">
     <div class="logo">
-      <h1>侍</h1>
+      <a href="index.html" class="logo-mark" aria-label="Dev Samurai — página inicial">侍</a>
     </div>
-    <nav>
+    <nav aria-label="Navegação principal">
       <ul>
         <li>
           <a href="#home" class="active">
-            <i class="fa-solid fa-house"></i>
-            Home
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            Início
           </a>
         </li>
-
         <li>
           <a href="#sobre">
-            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
             Sobre
           </a>
         </li>
-
-        <li>
-          <a href="habilidades.html">
-            <i class="fa-solid fa-code"></i>
-            Habilidades
-          </a>
-        </li>
-
-        <li>
-          <a href="certificacoes.html">
-            <i class="fa-solid fa-certificate"></i>
-            Certificações
-          </a>
-        </li>
-
-        <li>
-          <a href="experiencia.html">
-            <i class="fa-solid fa-briefcase"></i>
-            Experiência
-          </a>
-        </li>
-
         <li>
           <a href="projetos.html">
-            <i class="fa-solid fa-folder"></i>
+            <i class="fa-solid fa-folder" aria-hidden="true"></i>
             Projetos
           </a>
         </li>
-
+        <li>
+          <a href="experiencia.html">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            Experiência
+          </a>
+        </li>
+        <li>
+          <a href="habilidades.html">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+            Habilidades
+          </a>
+        </li>
+        <li>
+          <a href="certificacoes.html">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            Formação
+          </a>
+        </li>
         <li>
           <a href="contato.html">
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             Contato
           </a>
         </li>
@@ -81,12 +93,11 @@
 
     <!-- REDES -->
     <div class="social">
-      <a href="https://github.com/PabloMartins031" target="_blank">
-        <i class="fa-brands fa-github"></i>
+      <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
       </a>
-
-      <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
       </a>
     </div>
   </aside>
@@ -96,25 +107,48 @@
       <div class="hero-content">
 
         <div class="hero-txt">
-          <p class="small-txt">DESENVOLVEDOR FULL STACK</p>
-          
+          <p class="small-txt">DEV SAMURAI 侍</p>
+
           <div class="hero-txt reveal">
             <h1>
-              DEV <span>SAMURAI</span>
+              Pablo <span>Martins</span><span class="visually-hidden"> — </span>
+              <span class="hero-role">Desenvolvedor <span class="nowrap">Back-End</span></span>
             </h1>
 
             <h2>
-              Criando soluções digitais modernas e funcionais
+              APIs REST, automações e bancos de dados com Python e Node.js
             </h2>
 
             <p class="descricao">
-              Desenvolvedor Full Stack focado em criar aplicações web,
-              sistemas e experiências digitais com performance,
-              design moderno e código de qualidade.
+              Desenvolvo APIs REST, integrações e automações com Python (FastAPI),
+              Node.js (Express) e MySQL. Tenho base em front-end para integrar
+              a API à interface e experiência ensinando programação.
             </p>
-            <a href="projetos.html">
-              <button>Ver Projetos</button>
-            </a>
+            <div class="hero-actions">
+              <a href="projetos.html" class="hero-btn">Ver Projetos</a>
+              <a href="assets/docs/curriculo-pablo-martins.pdf" class="hero-btn hero-btn-secondary" download="Pablo_Martins_Curriculo_Desenvolvedor_Back-End.pdf">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Baixar Currículo
+              </a>
+            </div>
+
+            <ul class="hero-links" aria-label="Links principais">
+              <li>
+                <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="mailto:DevPablomartins031@gmail.com">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i> E-mail
+                </a>
+              </li>
+            </ul>
           </div>
 
         </div>
@@ -126,6 +160,59 @@
       </div>
 
     </section>
+
+    <!-- PROJETOS EM DESTAQUE -->
+    <section id="destaques" class="featured" aria-labelledby="destaques-titulo">
+
+      <div class="featured-header reveal">
+        <h2 id="destaques-titulo">Projetos em destaque</h2>
+        <a href="projetos.html" class="featured-all">
+          Ver todos os projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="featured-grid">
+
+        <article class="featured-card reveal">
+          <span class="featured-status">Em desenvolvimento</span>
+          <h3>CRM WhatsApp Automation</h3>
+          <p>Automação de atendimento no WhatsApp com menu interativo, estado por usuário e histórico em MySQL.</p>
+          <ul class="featured-stack" aria-label="Tecnologias">
+            <li>Node.js</li><li>WhatsApp Web JS</li><li>MySQL</li>
+          </ul>
+          <a href="https://github.com/PabloMartins031/crm-whatsapp-automation" target="_blank" rel="noopener noreferrer" class="featured-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> Código
+          </a>
+        </article>
+
+        <article class="featured-card reveal">
+          <span class="featured-status">Em desenvolvimento</span>
+          <h3>API de Gerenciamento de Usuários</h3>
+          <p>CRUD completo com validação via Pydantic e documentação automática Swagger/OpenAPI.</p>
+          <ul class="featured-stack" aria-label="Tecnologias">
+            <li>Python</li><li>FastAPI</li><li>Pydantic</li>
+          </ul>
+          <a href="https://github.com/PabloMartins031/user-management-api-fastapi" target="_blank" rel="noopener noreferrer" class="featured-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> Código
+          </a>
+        </article>
+
+        <article class="featured-card reveal">
+          <span class="featured-status featured-status-done">Concluído</span>
+          <h3>Hackathon Infinity School</h3>
+          <p>APIs REST desenvolvidas em equipe e integradas ao front-end, com MVP entregue no prazo.</p>
+          <ul class="featured-stack" aria-label="Tecnologias">
+            <li>Node.js</li><li>Express</li><li>MySQL</li>
+          </ul>
+          <a href="https://github.com/PabloMartins031/Register-APIs-Node.js" target="_blank" rel="noopener noreferrer" class="featured-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> Código
+          </a>
+        </article>
+
+      </div>
+
+    </section>
+
     <section id="sobre" class="about">
 
       <div class="about-content">
@@ -134,38 +221,42 @@
 
         <div class="about-text">
           <div class="hero-txt reveal">
-            <p class="about-small">
-              &lt; Sobre Mim &gt;
-            </p>
-            
             <h2>
-              Pablo Martins
+              Sobre Mim
             </h2>
-            
-            <p>
-              Desenvolvedor Full Stack Júnior focado em construção de APIs, automação e sistemas escaláveis.
-              
-              Tenho como base a disciplina do Kaizen (melhoria contínua) e o conceito Shu-Ha-Ri (aprendizado progressivo)
-              — aplicando consistência e evolução constante na minha jornada como desenvolvedor.
-              <br>
-              💡 Transforme problemas em soluções práticas.
-              <br>
-              🚀 Busco evolução técnica todos os dias.
-              <br>
-              🌧️ Código limpo, mente focada, execução consistente.
-            </p>
-            
-            
-            <div class="about-tags">
 
-              <span>Full-Stack</span>
-              
+            <p>
+              Sou desenvolvedor Back-End e trabalho com APIs REST, integração de sistemas
+              e automação de processos usando Python (FastAPI), Node.js (Express) e MySQL.
+              Organizo o código em camadas, valido os dados na entrada e documento as APIs
+              com Swagger/OpenAPI.
+            </p>
+
+            <p>
+              Como mentor e instrutor na Infinity School, ajudei a formar mais de 100 alunos
+              no curso Full Stack, orientando projetos de APIs e revisando código. Hoje curso
+              Análise e Desenvolvimento de Sistemas na Estácio.
+            </p>
+
+            <p>
+              Sigo o Kaizen (melhoria contínua) e o Shu-Ha-Ri (aprendizado progressivo):
+              evoluir um pouco a cada projeto.
+            </p>
+
+            <div class="about-tags" aria-label="Principais tecnologias">
+
               <span>Python</span>
-              
+
+              <span>FastAPI</span>
+
               <span>Node.js</span>
-              
-              <span>UI/UX</span>
-              
+
+              <span>Express</span>
+
+              <span>MySQL</span>
+
+              <span>APIs REST</span>
+
             </div>
           </div>
 
@@ -176,7 +267,7 @@
 
         <div class="about-image">
           <div class="hero-image reveal">
-            <img src="assets/images/Meu perfil git.jpg" alt="Pablo Martins">
+            <img src="assets/images/meu-perfil-git.webp" width="800" height="800" alt="Pablo Martins">
           </div>
 
         </div>
@@ -185,13 +276,78 @@
 
     </section>
 
-    <!-- CONTATO -->
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="services">
 
+      <h2 class="reveal">O que eu faço</h2>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3>APIs REST</h3>
+          <p>
+            APIs com Python (FastAPI, Flask) e Node.js (Express),
+            com validação de dados, banco relacional e documentação no Swagger.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3>Automações</h3>
+          <p>
+            Automação de processos repetitivos e integrações entre sistemas,
+            como fluxos de atendimento no WhatsApp.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+          <h3>Sites e Landing Pages</h3>
+          <p>
+            Páginas responsivas com HTML, CSS e JavaScript,
+            conectadas a formulários e ao back-end.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="services-cta reveal">
+        <p>Tem um projeto ou vaga em mente?</p>
+        <a href="contato.html" class="hero-btn">Fale comigo</a>
+      </div>
+
+    </section>
+
+
+      <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+      <div class="footer-contato">
+        <p class="footer-titulo">Vamos conversar?</p>
+
+        <button type="button" class="copiar-email" data-email="DevPablomartins031@gmail.com">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span class="copiar-texto" aria-live="polite">Copiar e-mail</span>
+        </button>
+
+        <ul class="footer-redes">
+          <li><a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://wa.me/5531983697100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+          <li><a href="mailto:DevPablomartins031@gmail.com" aria-label="Enviar e-mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© <span class="footer-ano">2026</span> Pablo Martins · Dev Samurai 侍</p>
+
+    </footer>
 
   </main>
   <script src="assets/js/scroll.js"></script>
   <script src="assets/js/menu.js"></script>
   <script src="assets/js/reveal.js"></script>
+  <script src="assets/js/copiar-email.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

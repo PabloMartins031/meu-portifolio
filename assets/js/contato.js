@@ -1,87 +1,88 @@
 // =============================================
-// FORMULÁRIO DE CONTATO
+// FORMULÁRIO DE CONTATO (Formspree)
 // =============================================
 
-const formulario = document.querySelector("#contact-form");
+const FORMSPREE_URL = "https://formspree.io/f/mwlkjddj";
 
-// =============================================
-// ENVIO DO FORMULÁRIO
-// =============================================
+function iniciarFormularioContato() {
 
-formulario.addEventListener("submit", async (event) => {
+    const formulario = document.querySelector("#contact-form");
 
-    event.preventDefault();
+    // Só roda na página que tem o formulário
+    if (!formulario) return;
 
-    // =============================================
-    // VALIDAÇÃO
-    // =============================================
+    const botao = formulario.querySelector('button[type="submit"]');
+    const status = document.querySelector("#form-status");
+    const textoBotao = botao.textContent.trim();
 
-    const nome = document.querySelector("#nome");
-    const email = document.querySelector("#email");
-    const mensagem = document.querySelector("#mensagem");
-
-    if (
-        nome.value.trim() === "" ||
-        email.value.trim() === "" ||
-        mensagem.value.trim() === ""
-    ) {
-        alert("Preencha todos os campos.");
-        return;
+    // Mostra uma mensagem abaixo do formulário
+    function mostrarStatus(mensagem, tipo) {
+        status.textContent = mensagem;
+        status.className = `form-status ${tipo}`;
     }
 
-    try {
+    formulario.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
 
         // =============================================
-        // DADOS DO FORMULÁRIO
+        // VALIDAÇÃO
         // =============================================
 
-        const dados = new FormData(formulario);
+        const nome = formulario.querySelector("#nome").value.trim();
+        const email = formulario.querySelector("#email");
+        const mensagem = formulario.querySelector("#mensagem").value.trim();
 
-        // =============================================
-        // ENVIO PARA O FORMSPREE
-        // =============================================
+        if (!nome || !email.value.trim() || !mensagem) {
+            mostrarStatus("Preencha todos os campos.", "erro");
+            return;
+        }
 
-        const resposta = await fetch(
-            "https://formspree.io/f/mwlkjddj",
-            {
-                method: "POST",
-                body: dados,
-                headers: {
-                    "Accept": "application/json"
-                }
-            }
-        );
-
-        // =============================================
-        // RESPOSTA
-        // =============================================
-
-        const resultado = await resposta.json();
-
-        console.log("Resposta do Formspree:", resultado);
-
-        if (!resposta.ok) {
-            throw new Error(
-                resultado.error ||
-                "Erro ao enviar mensagem."
-            );
+        if (!email.checkValidity()) {
+            mostrarStatus("Digite um email válido.", "erro");
+            return;
         }
 
         // =============================================
-        // SUCESSO
+        // ENVIO
         // =============================================
 
-        alert("Mensagem enviada com sucesso!");
+        botao.disabled = true;
+        botao.textContent = "Enviando...";
+        mostrarStatus("", "");
 
-        formulario.reset();
+        try {
 
-    } catch (erro) {
+            const resposta = await fetch(FORMSPREE_URL, {
+                method: "POST",
+                body: new FormData(formulario),
+                headers: { "Accept": "application/json" }
+            });
 
-        console.error("Erro:", erro);
+            if (!resposta.ok) {
+                const resultado = await resposta.json().catch(() => ({}));
+                throw new Error(resultado.error || "Erro ao enviar mensagem.");
+            }
 
-        alert(
-            "Não foi possível enviar a mensagem. " +
-            "Tente novamente mais tarde."
-        );
-    }
-});
+            mostrarStatus("Mensagem enviada com sucesso! Retorno em breve.", "sucesso");
+            formulario.reset();
+
+        } catch (erro) {
+
+            console.error("Erro no envio do formulário:", erro);
+
+            mostrarStatus(
+                "Não foi possível enviar a mensagem. Tente novamente ou fale comigo pelo WhatsApp.",
+                "erro"
+            );
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = textoBotao;
+
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", iniciarFormularioContato);

@@ -533,3 +533,45 @@
 
     transform: translateY(0);
 }
+
+/* =========================================
+   STATUS DO ENVIO
+========================================= */
+
+.form-status{
+    min-height: 1.5em;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.form-status.sucesso{
+    color: #3ddc84;
+}
+
+.form-status.erro{
+    color: #ff4d4d;
+}
+
+.contact-form button:disabled{
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+/* botão de copiar dentro do card de e-mail */
+.copiar-email-card{
+    margin-top: 12px;
+    padding: 7px 14px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+/* o ícone do botão não deve herdar o tamanho dos ícones do card */
+.contact-card .copiar-email-card i{
+    font-size: 14px;
+    margin: 0;
+    width: auto;
+    text-shadow: none;
+}

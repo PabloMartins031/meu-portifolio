@@ -11,10 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Animações
     iniciarAnimacoes();
 
-    // Hero
-    iniciarTyping();
-
-    // Contato
-    iniciarFormulario();
+    // O formulário de contato é configurado em contato.js
 
 });

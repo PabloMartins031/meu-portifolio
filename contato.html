@@ -5,7 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Contato | Dev Samurai</title>
+  <title>Contato | Pablo Martins — Desenvolvedor Back-End</title>
+  <meta name="description" content="Entre em contato com Pablo Martins, Desenvolvedor Back-End (Python e Node.js)." />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Contato | Pablo Martins — Desenvolvedor Back-End" />
+  <meta property="og:description" content="Entre em contato com Pablo Martins, Desenvolvedor Back-End (Python e Node.js)." />
+  <link rel="canonical" href="https://pablomartins031.github.io/meu-portifolio/contato.html" />
+  <meta property="og:url" content="https://pablomartins031.github.io/meu-portifolio/contato.html" />
+  <meta property="og:image" content="https://pablomartins031.github.io/meu-portifolio/assets/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
 
   <!-- CSS GLOBAL -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -15,7 +28,9 @@
 
 
   <!-- FONTE -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- ÍCONES -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -23,77 +38,68 @@
 
 <body>
 
-  <div class="background"></div>
+  <div class="background" aria-hidden="true"></div>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
 
     <div class="logo">
-      <h1>侍</h1>
+      <a href="index.html" class="logo-mark" aria-label="Dev Samurai — página inicial">侍</a>
     </div>
 
-    <nav>
+    <nav aria-label="Navegação principal">
       <ul>
-
         <li>
           <a href="index.html">
-            <i class="fa-solid fa-house"></i>
-            Home
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            Início
           </a>
         </li>
         <li>
           <a href="index.html#sobre">
-            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
             Sobre
           </a>
-
-
-        <li>
-
-        <li>
-          <a href="habilidades.html">
-            <i class="fa-solid fa-code"></i>
-            habilidades
-          </a>
         </li>
-
         <li>
-          <a href="certificacoes.html">
-            <i class="fa-solid fa-certificate"></i>
-            Certificações
+          <a href="projetos.html">
+            <i class="fa-solid fa-folder" aria-hidden="true"></i>
+            Projetos
           </a>
         </li>
         <li>
           <a href="experiencia.html">
-            <i class="fa-solid fa-briefcase"></i>
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
             Experiência
           </a>
         </li>
-
         <li>
-          <a href="projetos.html">
-            <i class="fa-solid fa-folder"></i>
-            Projetos
+          <a href="habilidades.html">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+            Habilidades
           </a>
         </li>
-
+        <li>
+          <a href="certificacoes.html">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            Formação
+          </a>
+        </li>
         <li>
           <a href="contato.html" class="active">
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             Contato
           </a>
         </li>
-
       </ul>
     </nav>
 
     <div class="social">
-      <a href="https://github.com/PabloMartins031" target="_blank">
-        <i class="fa-brands fa-github"></i>
+      <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
       </a>
-
-      <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank">
-        <i class="fa-brands fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
       </a>
     </div>
 
@@ -114,69 +120,120 @@
 
           <div class="contact-card reveal">
 
-            <i class="fa-solid fa-envelope"></i>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
 
             <div>
               <h3>Email</h3>
-              <p>DevPablomartins031@gmail.com</p>
+              <p>
+                <a href="mailto:DevPablomartins031@gmail.com">DevPablomartins031@gmail.com</a>
+              </p>
+              <button type="button" class="copiar-email copiar-email-card" data-email="DevPablomartins031@gmail.com">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="copiar-texto" aria-live="polite">Copiar e-mail</span>
+              </button>
             </div>
 
           </div>
 
           <div class="contact-card reveal">
 
-            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
 
             <div>
               <h3>WhatsApp</h3>
-              <p>(31) 98369-7100</p>
+              <p>
+                <a href="https://wa.me/5531983697100" target="_blank" rel="noopener noreferrer">(31) 98369-7100</a>
+              </p>
             </div>
 
           </div>
 
           <div class="contact-card reveal">
 
-            <i class="fa-brands fa-linkedin"></i>
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
 
             <div>
 
               <h3>LinkedIn</h3>
 
               <p>
-                <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer"
-                  style="text-decoration:#ff0000 ;">
+                <a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer">
+                  Pablo Martins
+                </a>
+              </p>
+            </div>
+          </div>
 
-                  linkedin.com/in/pablodevfullstack/
+          <div class="contact-card reveal">
+
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+
+            <div>
+
+              <h3>GitHub</h3>
+
+              <p>
+                <a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer">
+                  PabloMartins031
                 </a>
               </p>
             </div>
           </div>
         </div>
         <!-- FORMULÁRIO -->
-        <form class="contact-form reveal" id="contact-form">
+        <form class="contact-form reveal" id="contact-form" aria-label="Formulário de contato">
 
           <input type="hidden" name="_subject" value="Novo contato — Portfólio Dev Samurai">
 
-          <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          <label for="nome" class="visually-hidden">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
 
-          <input type="email" id="email" name="email" placeholder="Seu email" required>
+          <label for="email" class="visually-hidden">Email</label>
+          <input type="email" id="email" name="email" placeholder="Seu email" autocomplete="email" required>
 
+          <label for="mensagem" class="visually-hidden">Mensagem</label>
           <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem" required></textarea>
 
           <button type="submit">
             Enviar Mensagem
           </button>
 
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
         </form>
 
       </div>
     </section>
+
+      <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+      <div class="footer-contato">
+        <p class="footer-titulo">Vamos conversar?</p>
+
+        <button type="button" class="copiar-email" data-email="DevPablomartins031@gmail.com">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          <span class="copiar-texto" aria-live="polite">Copiar e-mail</span>
+        </button>
+
+        <ul class="footer-redes">
+          <li><a href="https://github.com/PabloMartins031" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pablodevfullstack/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://wa.me/5531983697100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+          <li><a href="mailto:DevPablomartins031@gmail.com" aria-label="Enviar e-mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© <span class="footer-ano">2026</span> Pablo Martins · Dev Samurai 侍</p>
+
+    </footer>
 
   </main>
   <script src="assets/js/contato.js"></script>
   <script src="assets/js/scroll.js"></script>
   <script src="assets/js/menu.js"></script>
   <script src="assets/js/reveal.js"></script>
+  <script src="assets/js/copiar-email.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

@@ -271,21 +271,6 @@
     font-size: 14px;
 
     margin-bottom: 25px;
-
-    max-height: 55px;
-
-    overflow: hidden;
-
-    transition: 0.5s ease;
-}
-
-
-/* Expande ao passar o mouse */
-
-.certificacao-card:hover
-.certificacao-description {
-
-    max-height: 200px;
 }
 
 
@@ -482,4 +467,226 @@
         justify-content: center;
     }
 
+}
+
+/* =========================================
+   LIGHTBOX DO CERTIFICADO
+========================================= */
+
+.certificacao-image{
+    cursor: zoom-in;
+}
+
+body.lightbox-aberto{
+    overflow: hidden;
+}
+
+.cert-lightbox{
+    width: min(1100px, 92vw);
+    max-height: 92vh;
+    padding: 0;
+    margin: auto;
+    background: #0a0a0a;
+    color: #fff;
+    border: 1px solid #ff0000;
+    box-shadow: 0 0 30px #ff000040;
+    overflow: hidden;
+}
+
+.cert-lightbox[open]{
+    display: flex;
+    flex-direction: column;
+    animation: cert-abrir .3s ease;
+}
+
+.cert-lightbox::backdrop{
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(4px);
+}
+
+.cert-lightbox-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #222;
+}
+
+.cert-lightbox-header h3{
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.cert-lightbox-fechar{
+    background: transparent;
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+    flex-shrink: 0;
+}
+
+.cert-lightbox-fechar:hover,
+.cert-lightbox-fechar:focus-visible{
+    background: #ff0000;
+    color: #050505;
+}
+
+.cert-lightbox-corpo{
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #050505;
+}
+
+.cert-lightbox-corpo img{
+    max-width: 100%;
+    max-height: calc(92vh - 150px);
+    object-fit: contain;
+    display: block;
+}
+
+.cert-lightbox-footer{
+    padding: 12px 20px;
+    border-top: 1px solid #222;
+    text-align: right;
+}
+
+.cert-lightbox-footer a{
+    color: #ff0000;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.cert-lightbox-footer a:hover{
+    text-decoration: underline;
+}
+
+@keyframes cert-abrir{
+    from{ opacity: 0; transform: scale(.96); }
+    to{ opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .cert-lightbox[open]{ animation: none; }
+}
+
+@media(max-width: 768px){
+    .cert-lightbox-header h3{ font-size: 15px; }
+    .cert-lightbox-corpo{ padding: 10px; }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE — camada final
+========================================= */
+
+@media (max-width: 768px){
+    .certificacoes-container{ grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 600px){
+    .certificacoes-container{ grid-template-columns: 1fr; }
+}
+
+
+/* =========================================
+   FORMAÇÃO + CERTIFICADOS COMPACTOS
+   Certificados ficam menores para não ofuscar projetos.
+========================================= */
+
+.formacao-lista{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.formacao-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: rgba(15,15,15,0.92);
+    border: 1px solid #262626;
+    border-left: 3px solid var(--accent, #ff0000);
+    padding: 24px;
+}
+
+.formacao-item i{
+    font-size: 26px;
+    color: var(--accent, #ff0000);
+    margin-top: 3px;
+}
+
+.formacao-item h3{
+    font-size: 19px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.formacao-item p{
+    color: #c4c4c4;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.certificacoes-subtitulo-secao{
+    font-size: 20px;
+    color: #e6e6e6;
+    margin-bottom: 25px;
+    letter-spacing: .5px;
+}
+
+.certificacoes-container{
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.certificacao-image{
+    height: 140px;
+}
+
+.certificacao-info{
+    padding: 18px 20px 22px;
+}
+
+.certificacao-info h3{
+    font-size: 17px;
+    margin: 10px 0 4px;
+}
+
+.certificacao-instituicao{
+    color: #b3b3b3;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.certificacao-tipo{
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.certificacao-link{
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+}
+
+@media (max-width: 768px){
+    .certificacoes-container{ grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .formacao-lista{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px){
+    .certificacoes-container{ grid-template-columns: 1fr; }
 }
