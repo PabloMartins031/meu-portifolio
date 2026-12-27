@@ -41,7 +41,7 @@
 # 🎥 Demonstração
 
 <p align="center">
-  <img src="assets/readme/portfolio-dev-samurai.mp4" alt="Demonstração do portfólio" width="900">
+  <img src="assets/readme/video novo.gif" alt="Demonstração do portfólio" width="900">
 </p>
 
 ---
